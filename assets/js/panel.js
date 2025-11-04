@@ -7,6 +7,11 @@ const anaPanel = document.getElementById('ana-panel');
 const kullaniciEmailElementi = document.getElementById('kullanici-email');
 const cikisButonu = document.getElementById('cikis-butonu');
 
+// --- YENİ EKLENDİ: SES DOSYASINI YÜKLE ---
+const siparisSesi = new Audio('assets/sounds/notification.mp3');
+siparisSesi.preload = 'auto'; // Sesi önceden yükle
+// (Tarayıcılar, kullanıcı sayfayla etkileşime girmeden sesi engelleyebilir)
+
 auth.onAuthStateChanged(user => {
     if (user) {
         yukleniyorEkrani.classList.add('gizli');
@@ -50,7 +55,10 @@ function paneliBaslat() {
 
 /**
  * 3. Adım: BÖLÜM A - SİPARİŞ AKIŞI (KASA)
+ * (GÜNCELLENDİ: Ses çalma mantığı eklendi)
  */
+let ilkYukleme = true; // Bayrak: Sayfa ilk yüklendiğinde ses çalmasın
+
 function siparisAkisiniBaslat() {
     const siparisListesiElementi = document.getElementById('siparis-akisi-listesi');
 
@@ -63,8 +71,26 @@ function siparisAkisiniBaslat() {
         
         if (querySnapshot.empty) {
             siparisListesiElementi.innerHTML = '<p>Bekleyen yeni sipariş yok.</p>';
+            ilkYukleme = false; // Liste boşsa, bir sonrakini "yeni" say
             return;
         }
+
+        // --- YENİ EKLENEN SES KODU ---
+        // 'onSnapshot' tetiklendiğinde, eğer bu ilk yükleme değilse
+        // (yani gerçekten YENİ bir sipariş gelmişse) sesi çal.
+        if (!ilkYukleme) {
+            console.log("YENİ SİPARİŞ GELDİ! SES ÇALINIYOR...");
+            siparisSesi.currentTime = 0; // Sesi her seferinde başa sar
+            siparisSesi.play().catch(error => {
+                // Modern tarayıcılar, kullanıcı sayfaya tıklamadan
+                // otomatik ses çalmayı engelleyebilir. Konsola uyarı basarız.
+                console.warn("Ses çalınamadı. Kullanıcının önce sayfaya tıklaması gerekebilir.", error);
+            });
+        }
+        // Artık ilk yükleme bitti, bir sonraki tetikleme "yeni" demektir.
+        ilkYukleme = false;
+        // --- SES KODU BİTTİ ---
+
 
         querySnapshot.forEach((doc) => {
             const siparis = doc.data();
@@ -104,7 +130,7 @@ function hazirlandiButonlariniAyarla() {
 
 /**
  * 4. Adım: BÖLÜM B - MENÜ DÜZENLEYİCİ (ADMİN)
- * (GÜNCELLENDİ: "Sil" butonu eklendi)
+ * (Bu kısım aynı kaldı)
  */
 async function menuDuzenleyiciyiYukle() {
     const formElementi = document.getElementById('menu-duzenleme-formu');
@@ -128,7 +154,6 @@ async function menuDuzenleyiciyiYukle() {
                 let urunlerHtml = '';
                 
                 urunListesi.forEach((urun, index) => {
-                    // Her bir ürün için bir düzenleme satırı oluştur
                     urunlerHtml += `
                         <div class="urun-form" data-kategori="${kategoriKey}" data-index="${index}">
                             <input type="text" class="urun-ad" value="${urun.ad}">
@@ -138,10 +163,8 @@ async function menuDuzenleyiciyiYukle() {
                             <button class="buton-sil">Sil</button> 
                         </div>
                     `;
-                    // YUKARIYA "Sil" BUTONU EKLENDİ
                 });
 
-                // Bu kategorinin tüm HTML'ini topla
                 tumKategorilerHtml += `
                     <div class="kategori-duzenle">
                         <h3>${kategoriBaslik}</h3>
@@ -163,9 +186,9 @@ async function menuDuzenleyiciyiYukle() {
         }
         
         formElementi.innerHTML = tumKategorilerHtml; 
-        menuGuncelleButonlariniAyarla(); // "Güncelle" butonları
-        yeniUrunKaydetButonlariniAyarla(); // "Yeni Kaydet" butonları
-        menuSilButonlariniAyarla(); // YENİ EKLENDİ - "Sil" butonları
+        menuGuncelleButonlariniAyarla(); 
+        yeniUrunKaydetButonlariniAyarla(); 
+        menuSilButonlariniAyarla(); 
 
     } catch (error) {
         console.error("Menü düzenleyici yüklenirken hata oluştu:", error);
@@ -216,8 +239,6 @@ function menuGuncelleButonlariniAyarla() {
 
             } catch (error) {
                 console.error("Menü güncellenirken hata:", error);
-                buton.textContent = 'Hata!';
-                buton.disabled = false;
             }
         }
     });
@@ -257,11 +278,10 @@ function yeniUrunKaydetButonlariniAyarla() {
                     [kategoriKey]: firebase.firestore.FieldValue.arrayUnion(yeniUrun)
                 });
 
-                await menuDuzenleyiciyiYukle(); // Listeyi yenile
+                await menuDuzenleyiciyiYukle(); 
 
             } catch (error) {
                 console.error("Yeni ürün eklenirken hata:", error);
-                alert("Ürün eklenemedi: " + error.message);
                 buton.textContent = 'Yeni Ürünü Kaydet';
                 buton.disabled = false;
             }
@@ -269,54 +289,46 @@ function yeniUrunKaydetButonlariniAyarla() {
     });
 }
 
+
 /**
- * 6. Adım: YENİ FONKSİYON - Ürün Silme (DELETE)
+ * 6. Adım: SİLME FONKSİYONU
  */
 function menuSilButonlariniAyarla() {
     document.getElementById('menu-duzenleme-formu').addEventListener('click', async function(e) {
-        // Sadece 'buton-sil' butonuna tıklanırsa çalış
         if (e.target && e.target.classList.contains('buton-sil')) {
             e.preventDefault();
             
-            // Silme işlemi için KESİNLİKLE onay al
             if (!confirm("Bu ürünü SİLMEK istediğinize emin misiniz? Bu işlem geri alınamaz!")) {
-                return; // Kullanıcı 'İptal' derse hiçbir şey yapma
+                return; 
             }
 
             const buton = e.target;
             const formSatiri = buton.closest('.urun-form');
             const kategori = formSatiri.dataset.kategori;
-            const index = parseInt(formSatiri.dataset.index, 10); // Index'i sayı olarak al
+            const index = parseInt(formSatiri.dataset.index, 10); 
 
             buton.textContent = 'Siliniyor...';
             buton.disabled = true;
 
             try {
-                // 1. Belgenin güncel halini çek
                 const docRef = db.collection('menu').doc('kafe-menusu');
                 const doc = await docRef.get();
                 if (!doc.exists) { throw new Error("Belge bulunamadı!"); }
                 
                 let guncelMenu = doc.data();
                 
-                // 2. JavaScript'in 'splice' metodu ile o ürünü diziden (array) kaldır
                 if (guncelMenu[kategori] && guncelMenu[kategori][index] !== undefined) {
-                    guncelMenu[kategori].splice(index, 1); // 'index' numaralı elemandan başla, 1 tane sil
+                    guncelMenu[kategori].splice(index, 1); // Diziden kaldır
                 } else {
                     throw new Error("Silinecek ürünün index'i bulunamadı.");
                 }
                 
-                // 3. Belgenin tamamını, o ürün silinmiş haliyle Firebase'e geri yaz (update)
-                await docRef.update(guncelMenu);
-
-                console.log(`Ürün silindi: ${kategori} index ${index}`);
+                await docRef.update(guncelMenu); // Güncel (silinmiş) diziyi geri yaz
                 
-                // 4. Arayüzü yenile (silinen ürün kaybolsun)
-                await menuDuzenleyiciyiYukle();
+                await menuDuzenleyiciyiYukle(); // Arayüzü yenile
 
             } catch (error) {
                 console.error("Ürün silinirken hata:", error);
-                alert("Ürün silinemedi: " + error.message);
                 buton.textContent = 'Sil';
                 buton.disabled = false;
             }
