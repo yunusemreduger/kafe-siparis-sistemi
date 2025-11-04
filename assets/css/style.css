@@ -1,0 +1,251 @@
+/* ==============================================
+   TEMEL AYARLAR VE DEĞİŞKENLER
+   ============================================== */
+:root {
+  --ana-renk: #333; /* Koyu Gri / Siyah */
+  --ikincil-renk: #8B4513; /* Kafe Kahverengisi (Örnek) */
+  --arkaplan-rengi: #f9f9f9; /* Çok açık gri */
+  --kart-arkaplan: #ffffff; /* Beyaz */
+  --yazi-rengi: #333;
+  --acik-yazi-rengi: #666;
+  --ana-font: 'Montserrat', sans-serif;
+}
+
+/* Temel Sıfırlama */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--ana-font);
+  background-color: var(--arkaplan-rengi);
+  color: var(--yazi-rengi);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==============================================
+   GENEL YERLEŞİM (LAYOUT)
+   ============================================== */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==============================================
+   HEADER (SAYFA BAŞLIĞI)
+   ============================================== */
+.site-header {
+  background-color: var(--ana-renk);
+  color: white;
+  padding: 30px 0;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.site-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 5px;
+  color: var(--ikincil-renk);
+}
+
+.site-header p {
+  font-size: 1.1rem;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+/* ==============================================
+   EKRAN GİZLEME STİLİ
+   ============================================== */
+.gizli {
+  display: none !important;
+}
+
+/* ==============================================
+   KATEGORİ KARTI STİLLERİ (Ana Sayfa)
+   ============================================== */
+.kategori-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Telefonda 2 sütun */
+  gap: 20px;
+}
+
+.kategori-kart {
+  background-color: var(--kart-arkaplan);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border: 2px solid transparent;
+}
+
+.kategori-kart:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+  border-color: var(--ikincil-renk);
+}
+
+.kategori-kart .kategori-resim {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.kategori-kart .kategori-baslik {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ana-renk);
+  padding: 20px;
+  text-align: center;
+}
+
+/* ==============================================
+   ÜRÜN LİSTELEME EKRANI STİLLERİ
+   ============================================== */
+.buton-geri {
+  background-color: var(--ikincil-renk);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: all 0.2s ease;
+}
+.buton-geri:hover {
+  background-color: var(--ana-renk);
+  transform: scale(1.05);
+}
+
+#secilen-kategori-basligi {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ana-renk);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  border-bottom: 3px solid var(--ikincil-renk);
+}
+
+/* ==============================================
+   ÜRÜN KARTI STİLLERİ (Detaylı Liste)
+   ============================================== */
+.urun-listesi {
+  display: grid;
+  grid-template-columns: 1fr; /* Telefonda tek sütun */
+  gap: 20px;
+}
+ 
+.urun-karti {
+  background-color: var(--kart-arkaplan);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+}
+
+.urun-karti img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+}
+
+.urun-karti-icerik {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.urun-karti h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ana-renk);
+}
+
+.urun-karti p {
+  font-size: 0.9rem;
+  color: var(--acik-yazi-rengi);
+  margin-top: 5px;
+  flex-grow: 1;
+}
+
+/* Fiyat ve Sepet Butonu için özel alan */
+.fiyat-ve-sepet {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.urun-karti .fiyat {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ikincil-renk);
+}
+
+.buton-sepet {
+  background-color: var(--ikincil-renk);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.buton-sepet:hover {
+  background-color: var(--ana-renk);
+  transform: scale(1.05);
+}
+
+/* ==============================================
+   FOOTER (SAYFA ALTI)
+   ============================================== */
+.site-footer {
+  background-color: #222;
+  color: #aaa;
+  text-align: center;
+  padding: 25px 0;
+  margin-top: 40px;
+  font-size: 0.9rem;
+}
+
+/* ==============================================
+   RESPONSIVE DÜZENLEMELER (BÜYÜK EKRANLAR)
+   ============================================== */
+@media (min-width: 768px) {
+  /* Kategori ızgarası 3 sütunlu olsun */
+  .kategori-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  
+  /* Ürün listesi 2 sütunlu ızgara olsun */
+  .urun-listesi {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Ürün kartının tasarımı değişsin (Resim üste gelsin) */
+  .urun-karti {
+    flex-direction: column;
+  }
+
+  .urun-karti img {
+    width: 100%;
+    height: 200px;
+  }
+}
