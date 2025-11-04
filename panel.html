@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VADİ KAFE - YÖNETİM PANELİ</title>
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+<body class="panel-page"> <div id="yukleniyor-ekrani" style="text-align: center; padding-top: 40vh;">
+        <h1>Yükleniyor...</h1>
+        <p>Giriş bilgileriniz kontrol ediliyor...</p>
+    </div>
+
+    <div id="ana-panel" class="gizli">
+        
+        <header class="panel-header">
+            <h1>VADİ KAFE YÖNETİM PANELİ</h1>
+            <div>
+                <span id="kullanici-email" style="margin-right: 20px;"></span>
+                <button id="cikis-butonu">Çıkış Yap</button>
+            </div>
+        </header>
+
+        <main class="container">
+            <nav class="tab-nav">
+                <button class="tab-button active" data-tab="siparisler">Sipariş Akışı</button>
+                <button class="tab-button" data-tab="menu-duzenle">Menüyü Düzenle</button>
+            </nav>
+
+            <section id="siparisler" class="tab-content active">
+                <h2>Bekleyen Yeni Siparişler</h2>
+                <div id="siparis-akisi-listesi">
+                    </div>
+            </section>
+
+            <section id="menu-duzenle" class="tab-content">
+                <h2>Menü Öğelerini Düzenle</h2>
+                <div id="menu-duzenleme-formu">
+                    </div>
+            </section>
+        </main>
+
+    </div> <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+    
+    <script type="module" src="assets/js/panel.js"></script>
+
+</body>
+</html>

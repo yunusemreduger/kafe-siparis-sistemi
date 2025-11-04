@@ -1,14 +1,17 @@
 /* ==============================================
-   TEMEL AYARLAR VE DEĞİŞKENLER
+   1. TEMEL AYARLAR VE DEĞİŞKENLER (Tüm Sayfalar)
    ============================================== */
 :root {
   --ana-renk: #333; /* Koyu Gri / Siyah */
-  --ikincil-renk: #8B4513; /* Kafe Kahverengisi (Örnek) */
+  --ikincil-renk: #8B4513; /* Kafe Kahverengisi */
   --arkaplan-rengi: #f9f9f9; /* Çok açık gri */
   --kart-arkaplan: #ffffff; /* Beyaz */
   --yazi-rengi: #333;
   --acik-yazi-rengi: #666;
   --ana-font: 'Montserrat', sans-serif;
+  --yesil-renk: #28a745;
+  --kirmizi-renk: #e74c3c;
+  --mavi-renk: #007bff;
 }
 
 /* Temel Sıfırlama */
@@ -31,17 +34,14 @@ img {
   display: block;
 }
 
-/* ==============================================
-   GENEL YERLEŞİM (LAYOUT)
-   ============================================== */
 .container {
-  max-width: 900px;
+  max-width: 1400px; /* Paneli de düşünerek genişlettik */
   margin: 0 auto;
   padding: 0 20px;
 }
 
 /* ==============================================
-   HEADER (SAYFA BAŞLIĞI)
+   2. GENEL STİLLER (Header & Footer)
    ============================================== */
 .site-header {
   background-color: var(--ana-renk);
@@ -50,35 +50,42 @@ img {
   text-align: center;
   margin-bottom: 30px;
 }
-
 .site-header h1 {
   font-size: 2.5rem;
   margin-bottom: 5px;
   color: var(--ikincil-renk);
 }
-
 .site-header p {
   font-size: 1.1rem;
   font-style: italic;
   opacity: 0.9;
 }
-
-/* ==============================================
-   EKRAN GİZLEME STİLİ
-   ============================================== */
-.gizli {
-  display: none !important;
+.site-header .logo {
+  max-width: 180px;
+  height: auto;
+  margin-bottom: 15px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.site-footer {
+  background-color: #222;
+  color: #aaa;
+  text-align: center;
+  padding: 25px 0;
+  margin-top: 40px;
+  font-size: 0.9rem;
 }
 
 /* ==============================================
-   KATEGORİ KARTI STİLLERİ (Ana Sayfa)
+   3. MÜŞTERİ MENÜSÜ STİLLERİ (index.html)
    ============================================== */
+.gizli { display: none !important; }
+
 .kategori-grid {
   display: grid;
   grid-template-columns: 1fr 1fr; /* Telefonda 2 sütun */
   gap: 20px;
 }
-
 .kategori-kart {
   background-color: var(--kart-arkaplan);
   border-radius: 10px;
@@ -88,30 +95,23 @@ img {
   transition: all 0.2s ease-in-out;
   border: 2px solid transparent;
 }
-
 .kategori-kart:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
   border-color: var(--ikincil-renk);
 }
-
 .kategori-kart .kategori-resim {
   width: 100%;
   height: 150px;
   object-fit: cover;
 }
-
 .kategori-kart .kategori-baslik {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--ana-renk);
   padding: 20px;
   text-align: center;
 }
 
-/* ==============================================
-   ÜRÜN LİSTELEME EKRANI STİLLERİ
-   ============================================== */
 .buton-geri {
   background-color: var(--ikincil-renk);
   color: white;
@@ -132,21 +132,16 @@ img {
 #secilen-kategori-basligi {
   font-size: 2rem;
   font-weight: 700;
-  color: var(--ana-renk);
+  border-bottom: 3px solid var(--ikincil-renk);
   padding-bottom: 10px;
   margin-bottom: 20px;
-  border-bottom: 3px solid var(--ikincil-renk);
 }
 
-/* ==============================================
-   ÜRÜN KARTI STİLLERİ (Detaylı Liste)
-   ============================================== */
 .urun-listesi {
   display: grid;
   grid-template-columns: 1fr; /* Telefonda tek sütun */
   gap: 20px;
 }
- 
 .urun-karti {
   background-color: var(--kart-arkaplan);
   border-radius: 10px;
@@ -155,47 +150,35 @@ img {
   display: flex;
   flex-direction: row;
 }
-
 .urun-karti img {
   width: 120px;
   height: 120px;
   object-fit: cover;
 }
-
 .urun-karti-icerik {
   padding: 15px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
-
-.urun-karti h3 {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--ana-renk);
-}
-
+.urun-karti h3 { font-size: 1.3rem; font-weight: 700; }
 .urun-karti p {
   font-size: 0.9rem;
   color: var(--acik-yazi-rengi);
   margin-top: 5px;
   flex-grow: 1;
 }
-
-/* Fiyat ve Sepet Butonu için özel alan */
 .fiyat-ve-sepet {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-top: 10px;
 }
-
 .urun-karti .fiyat {
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--ikincil-renk);
 }
-
 .buton-sepet {
   background-color: var(--ikincil-renk);
   color: white;
@@ -207,26 +190,251 @@ img {
   cursor: pointer;
   transition: all 0.2s ease;
 }
-
 .buton-sepet:hover {
   background-color: var(--ana-renk);
   transform: scale(1.05);
 }
 
 /* ==============================================
-   FOOTER (SAYFA ALTI)
+   4. GİRİŞ EKRANI STİLLERİ (login.html)
    ============================================== */
-.site-footer {
+body.login-page {
   background-color: #222;
-  color: #aaa;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+.login-container {
+  background-color: #333;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  width: 100%;
+  max-width: 400px;
   text-align: center;
-  padding: 25px 0;
-  margin-top: 40px;
-  font-size: 0.9rem;
+}
+.login-container h1 {
+  color: var(--ikincil-renk);
+  margin-bottom: 20px;
+}
+.login-form input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #555;
+  background-color: #444;
+  color: white;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+.login-form button {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--ikincil-renk);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.login-form button:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+#login-hata-mesaji {
+  color: var(--kirmizi-renk);
+  margin-top: 15px;
+  font-weight: 600;
+  display: none; /* Başlangıçta gizli */
 }
 
 /* ==============================================
-   RESPONSIVE DÜZENLEMELER (BÜYÜK EKRANLAR)
+   5. YÖNETİM PANELİ STİLLERİ (panel.html)
+   ============================================== */
+body.panel-page {
+  background-color: #f4f7f6;
+  padding-top: 80px; /* Sabit header için boşluk */
+}
+.panel-header {
+  background-color: #222;
+  color: white;
+  padding: 15px 30px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.panel-header h1 {
+  color: var(--ikincil-renk);
+  margin: 0;
+  font-size: 1.5rem;
+}
+.panel-header button {
+  background-color: var(--kirmizi-renk);
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Sekme Butonları */
+.tab-nav {
+  display: flex;
+  border-bottom: 2px solid #ddd;
+  margin-bottom: 30px;
+}
+.tab-button {
+  padding: 15px 25px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: #555;
+  border-bottom: 4px solid transparent;
+}
+.tab-button.active {
+  color: var(--ikincil-renk);
+  border-bottom-color: var(--ikincil-renk);
+}
+
+/* Sekme İçerikleri */
+.tab-content {
+  display: none; /* Başta hepsi gizli */
+}
+.tab-content.active {
+  display: block; /* Aktif olan görünsün */
+}
+
+/* Kasa Sipariş Stilleri */
+#siparis-akisi-listesi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+.siparis-karti { 
+  background: #fff; 
+  color: #333; 
+  border-left: 10px solid #f0ad4e; 
+  padding: 20px; 
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.siparis-karti h3 {
+  font-size: 2rem;
+  color: var(--ikincil-renk);
+}
+.siparis-karti p {
+  font-size: 1.4rem;
+  margin-top: 10px;
+  font-weight: 600;
+}
+.buton-hazirlandi {
+  background-color: var(--yesil-renk);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* Menü Düzenleme Stilleri (SİLME ÖZELLİĞİYLE GÜNCELLENDİ) */
+.kategori-duzenle {
+  margin-bottom: 30px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.kategori-duzenle h3 {
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+.urun-form {
+  display: grid;
+  /* Kolonlar: Ad(2fr), Fiyat(1fr), Açıklama(2fr), Güncelle(auto), Sil(auto) */
+  grid-template-columns: 2fr 1fr 2fr auto auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.urun-form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+.buton-kaydet { /* Güncelle Butonu */
+  background-color: var(--mavi-renk);
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.buton-sil { /* Sil Butonu */
+  background-color: var(--kirmizi-renk);
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.buton-kaydet:hover, .buton-sil:hover { opacity: 0.9; }
+
+
+/* Yeni Ürün Ekleme Formu Stilleri */
+.yeni-urun-form {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 2px solid var(--ikincil-renk);
+}
+.yeni-urun-form h4 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+.yeni-urun-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* İkili ızgara */
+  gap: 15px;
+}
+.yeni-urun-form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+.yeni-urun-form .full-width {
+  grid-column: 1 / -1; /* Izgarada tam satırı kapla */
+}
+.buton-yeni-kaydet {
+  background-color: var(--yesil-renk);
+  color: white;
+  border: none;
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: 600;
+  grid-column: 1 / -1;
+}
+
+/* ==============================================
+   6. RESPONSIVE DÜZENLEMELER (BÜYÜK EKRANLAR)
    ============================================== */
 @media (min-width: 768px) {
   /* Kategori ızgarası 3 sütunlu olsun */

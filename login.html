@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VADİ KAFE - Admin Girişi</title>
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+    </head>
+<body class="login-page"> <div class="login-container">
+        <h1>Kafe Panel Girişi</h1>
+        <form id="login-form">
+            <input type="email" id="login-email" placeholder="E-posta Adresi" required>
+            <input type="password" id="login-sifre" placeholder="Şifre" required>
+            <button type="submit">GİRİŞ YAP</button>
+        </form>
+        <p id="login-hata-mesaji">Hatalı e-posta veya şifre.</p>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+    
+    <script type="module" src="assets/js/login.js"></script>
+
+</body>
+</html>
