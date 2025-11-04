@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> VADİ KAFE - SİPARİŞ SİSTEMİ</title>
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <h1>VADİ KAFE</h1>
+            <p>Lezzetli kahveler ve taptaze atıştırmalıklar.</p>
+        </div>
+    </header>
+
+    <main class="menu-container">
+        <div class="container">
+
+            <div id="kategori-secim-ekrani">
+                
+                <div class="kategori-grid">
+
+                    <div class="kategori-kart" data-kategori="YEMEKLER">
+                        <img src="assets/images/kafe-tost.jpg" alt="YEMEKLER" class="kategori-resim">
+                        <div class="kategori-baslik">Yemekler</div>
+                    </div>
+
+                    <div class="kategori-kart" data-kategori="sıcak içecekler">
+                        <img src="assets/images/sicak-kahve.jpg" alt="Sıcak İçecekler" class="kategori-resim">
+                        <div class="kategori-baslik">Sıcak İçecekler</div>
+                    </div>
+                    
+                    <div class="kategori-kart" data-kategori="soğuk içecekler">
+                        <img src="assets/images/soguk-icecek.jpg" alt="Soğuk İçecekler" class="kategori-resim">
+                        <div class="kategori-baslik">Soğuk İçecekler</div>
+                    </div>
+                    
+                </div> </div> <div id="urun-listeleme-ekrani" class="gizli">
+                
+                <button id="geri-butonu" class="buton-geri">&larr; Geri Dön</button>
+                
+                <h2 id="secilen-kategori-basligi"></h2>
+                
+                <div class="urun-listesi" id="urun-listesi-hedef">
+                    </div>
+            
+            </div> </div> </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2025 [Vadi KAFE]. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+    
+    <script type="module" src="assets/js/main.js"></script>
+
+</body>
+</html>
